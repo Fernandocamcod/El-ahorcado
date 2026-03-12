@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogar Quest - Edukunzt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ffc2d1; --green: #b9fbc0; --black: #2d3436; --white: #ffffff; }
+        body { font-family: 'Quicksand', sans-serif; background: #fdfaff; margin: 0; padding-top: 80px; text-align: center; color: #444; }
+
+        /* NAVEGACIÓN */
+        .top-nav {
+            position: fixed; top: 0; width: 100%; z-index: 9999;
+            background: white; padding: 15px 0; display: flex;
+            justify-content: center; gap: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .nav-btn {
+            padding: 12px 20px; border: none; border-radius: 50px;
+            font-weight: bold; cursor: pointer; font-family: 'Quicksand'; transition: 0.3s;
+        }
+        .btn-pink { background: var(--pink); color: #742a3a; }
+        .btn-green { background: var(--green); color: #2d5a31; }
+        .btn-white { background: white; border: 2px solid #ddd; }
+
+        /* PANTALLAS */
+        .screen { display: none; padding: 20px; max-width: 850px; margin: auto; }
+        .active { display: block !important; }
+
+        /* PORTADA */
+        .info-card {
+            background: white; padding: 25px; border-radius: 30px;
+            display: flex; align-items: center; gap: 25px; margin-bottom: 25px;
+            box-shadow: 10px 10px 0 var(--pink); text-align: left;
+        }
+        .info-card.alt { box-shadow: 10px 10px 0 var(--green); flex-direction: row-reverse; }
+        .info-card img { width: 150px; height: 150px; border-radius: 20px; object-fit: cover; background: #eee; }
+
+        /* RECUADRO NEGRO PARA JUEGOS */
+        .game-box {
+            background: white; padding: 30px; border-radius: 40px;
+            border: 4px solid var(--black); margin-top: 20px; position: relative;
+        }
+        .hidden { display: none !important; }
+
+        /* AHORCADO */
+        .ah-svg { margin: 20px auto; display: block; }
+        .hg-part { stroke: var(--black); stroke-width: 4; fill: none; transition: 0.3s; stroke-linecap: round; }
+        .hg-part.hidden { opacity: 0; }
+        .word-display { font-size: 2.5rem; letter-spacing: 10px; margin: 20px 0; font-weight: bold; color: var(--black); }
+        .letter-btn { padding: 10px; margin: 3px; border: none; background: #eee; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        /* TUTTI FRUTTI */
+        .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; text-align: left; }
+        .tf-grid input { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid #eee; box-sizing: border-box; }
+        .stop-btn { background: var(--black); color: white; padding: 15px 35px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; }
+
+        /* ANIMACIÓN DE RESULTADOS */
+        #result-overlay {
+            background: rgba(255,255,255,0.95); border-radius: 30px;
+            padding: 40px; border: 4px solid var(--black);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .icon-result { font-size: 80px; margin-bottom: 20px; display: block; }
+        .score-text { font-size: 2rem; font-weight: bold; color: var(--black); margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <button class="nav-btn btn-pink" onclick="irA('pantalla-ahorcado')">🕹️ AHORCADO</button>
+        <button class="nav-btn btn-green" onclick="irA('pantalla-tutti')">🕹️ PÁRAME LA MANO</button>
+        <button class="nav-btn btn-white" onclick="irA('pantalla-inicio')">🏠 INICIO</button>
+    </nav>
+
+    <div id="pantalla-inicio" class="screen active">
+        <h1>AUTONOMÍA EN EL HOGAR</h1>
+        <div class="info-card">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400">
+            <div><h3>🍳 Cocinar</h3><p>Aprende a preparar alimentos ricos y sanos.</p></div>
+        </div>
+        <div class="info-card alt">
+            <img src="https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?w=400">
+            <div><h3>🧹 Limpiar</h3><p>El orden te ayuda a estudiar y descansar mejor.</p></div>
+        </div>
+        <div class="info-card">
+            <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=400">
+            <div><h3>🧼 Lavar</h3><p>Cuida tus prendas para que siempre huelan bien.</p></div>
+        </div>
+        <div class="info-card alt">
+            <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=400">
+            <div><h3>✨ Planchar</h3><p>Luce una imagen impecable y ordenada.</p></div>
+        </div>
+    </div>
+
+    <div id="pantalla-ahorcado" class="screen">
+        <div class="game-box">
+            <div id="ah-content">
+                <h2>AHORCADO</h2>
+                <div id="ahorcado-menu">
+                    <button onclick="empezarAhorcado(60)" class="letter-btn" style="background:var(--pink); padding:15px 30px;">¡JUGAR!</button>
+                </div>
+                <div id="ahorcado-juego" class="hidden">
+                    <div>⏳ <span id="ah-tiempo">0</span>s</div>
+                    <svg width="120" height="150" class="ah-svg">
+                        <line x1="20" y1="140" x2="100" y2="140" stroke="black" stroke-width="3"/>
+                        <line x1="40" y1="140" x2="40" y2="10" stroke="black" stroke-width="3"/>
+                        <line x1="40" y1="10" x2="80" y2="10" stroke="black" stroke-width="3"/>
+                        <line x1="80" y1="10" x2="80" y2="30" stroke="black" stroke-width="3"/>
+                        <circle id="p1" cx="80" cy="42" r="12" class="hg-part hidden"/>
+                        <line id="p2" x1="80" y1="54" x2="80" y2="100" class="hg-part hidden"/>
+                        <line id="p3" x1="80" y1="65" x2="60" y2="85" class="hg-part hidden"/>
+                        <line id="p4" x1="80" y1="65" x2="100" y2="85" class="hg-part hidden"/>
+                        <line id="p5" x1="80" y1="100" x2="65" y2="130" class="hg-part hidden"/>
+                        <line id="p6" x1="80" y1="100" x2="95" y2="130" class="hg-part hidden"/>
+                    </svg>
+                    <div id="ah-palabra" class="word-display"></div>
+                    <div id="ah-teclado"></div>
+                </div>
+            </div>
+            <div id="result-overlay" class="hidden">
+                <span id="res-icon" class="icon-result"></span>
+                <div id="res-msg" class="score-text"></div>
+                <div id="res-points"></div>
+                <button onclick="irA('pantalla-inicio')" class="letter-btn" style="background:var(--green); margin-top:20px; padding:10px 20px;">VOLVER AL INICIO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-tutti" class="screen">
+        <div class="game-box">
+            <div id="tu-content">
+                <h2>PÁRAME LA MANO</h2>
+                <div id="tutti-menu"><button onclick="empezarTutti(60)" class="letter-btn" style="background:var(--green); padding:15px 30px;">JUGAR</button></div>
+                <div id="tutti-juego" class="hidden">
+                    <div style="font-size: 1.5rem;">LETRA: <b id="tu-letra" style="color:red">?</b> | ⏳ <span id="tu-tiempo">0</span>s</div>
+                    <div class="tf-grid">
+                        <div><label>Cocina</label><input type="text" id="i1"></div>
+                        <div><label>Limpieza</label><input type="text" id="i2"></div>
+                        <div><label>Ropa</label><input type="text" id="i3"></div>
+                        <div><label>Dormitorio</label><input type="text" id="i4"></div>
+                        <div><label>Herramientas</label><input type="text" id="i5"></div>
+                        <div><label>Baño</label><input type="text" id="i6"></div>
+                    </div>
+                    <button onclick="pararTutti(true)" class="stop-btn">¡PÁRAME LA MANO! ✋</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let reloj;
+        const palabras = ["LAVAR", "COCINAR", "LIMPIAR", "PLANCHAR", "ESCOBA", "SARTEN", "JABON", "OLLA", "FREGAR", "BARRER"];
+        let seleccionada = "";
+        let adivinadas = [];
+        let errores = 0;
+
+        function irA(id) {
+            clearInterval(reloj);
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('ah-content').classList.remove('hidden');
+            document.getElementById('result-overlay').classList.add('hidden');
+            document.getElementById('ahorcado-menu').classList.remove('hidden');
+            document.getElementById('ahorcado-juego').classList.add('hidden');
+            document.getElementById('tutti-menu').classList.remove('hidden');
+            document.getElementById('tutti-juego').classList.add('hidden');
+        }
+
+        function mostrarResultado(ganaste, puntos) {
+            document.getElementById('ah-content').classList.add('hidden');
+            document.getElementById('tu-content') ? document.getElementById('tu-content').classList.add('hidden') : null;
+            const overlay = document.getElementById('result-overlay');
+            overlay.classList.remove('hidden');
+            
+            document.getElementById('res-icon').innerText = ganaste ? "🏆" : "❌";
+            document.getElementById('res-msg').innerText = ganaste ? "¡LO LOGRASTE!" : "¡INTÉNTALO OTRA VEZ!";
+            document.getElementById('res-points').innerHTML = `<h3>PUNTUACIÓN: ${puntos}</h3>`;
+        }
+
+        // AHORCADO
+        function empezarAhorcado(seg) {
+            document.getElementById('ahorcado-menu').classList.add('hidden');
+            document.getElementById('ahorcado-juego').classList.remove('hidden');
+            seleccionada = palabras[Math.floor(Math.random() * palabras.length)];
+            adivinadas = []; errores = 0;
+            document.querySelectorAll('.hg-part').forEach(p => p.classList.add('hidden'));
+            actualizarPalabra();
+            crearTeclado();
+            contarTiempo(seg, 'ah-tiempo', () => mostrarResultado(false, 0));
+        }
+
+        function actualizarPalabra() {
+            let texto = seleccionada.split("").map(l => adivinadas.includes(l) ? l : "_").join(" ");
+            document.getElementById('ah-palabra').innerText = texto;
+            if(!texto.includes("_")) { 
+                clearInterval(reloj); 
+                let pts = 100 - (errores * 10);
+                mostrarResultado(true, pts); 
+            }
+        }
+
+        function crearTeclado() {
+            const tec = document.getElementById('ah-teclado'); tec.innerHTML = "";
+            "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("").forEach(l => {
+                let b = document.createElement("button"); b.innerText = l; b.className = "letter-btn";
+                b.onclick = () => {
+                    b.disabled = true;
+                    if(seleccionada.includes(l)) { adivinadas.push(l); actualizarPalabra(); }
+                    else {
+                        errores++;
+                        if(errores <= 6) document.getElementById('p'+errores).classList.remove('hidden');
+                        if(errores === 6) { clearInterval(reloj); mostrarResultado(false, 0); }
+                    }
+                };
+                tec.appendChild(b);
+            });
+        }
+
+        // TUTTI FRUTTI
+        function empezarTutti(seg) {
+            document.getElementById('tutti-menu').classList.add('hidden');
+            document.getElementById('tutti-juego').classList.remove('hidden');
+            document.getElementById('tu-letra').innerText = "ABCDEGHJKLMNPRST"[Math.floor(Math.random()*16)];
+            for(let i=1; i<=6; i++) document.getElementById('i'+i).value = "";
+            contarTiempo(seg, 'tu-tiempo', () => pararTutti(false));
+        }
+
+        function pararTutti(manual) { 
+            clearInterval(reloj); 
+            let llenos = 0;
+            for(let i=1; i<=6; i++) if(document.getElementById('i'+i).value !== "") llenos++;
+            
+            // Reutilizamos el overlay del ahorcado para mostrar puntos aquí también
+            document.getElementById('tu-content').classList.add('hidden');
+            const overlay = document.getElementById('result-overlay');
+            document.getElementById('pantalla-ahorcado').classList.add('active'); // Lo mostramos en la caja de juegos
+            document.getElementById('pantalla-tutti').classList.remove('active');
+            
+            mostrarResultado(llenos > 0, llenos * 20);
+        }
+
+        function contarTiempo(s, id, fin) {
+            let t = s; document.getElementById(id).innerText = t;
+            reloj = setInterval(() => { t--; document.getElementById(id).innerText = t; if(t <= 0) { clearInterval(reloj); fin(); }}, 1000);
+        }
+    </script>
+</body>
+</html>
